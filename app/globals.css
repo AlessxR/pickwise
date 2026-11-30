@@ -31,3 +31,102 @@
 @theme inline {
     --font-sans: var(--font-inter);
 }
+
+@theme inline {
+    /* Mauve */
+    --color-mauve1: var(--mauve-1);
+    --color-mauve2: var(--mauve-2);
+    --color-mauve3: var(--mauve-3);
+    --color-mauve4: var(--mauve-4);
+    --color-mauve5: var(--mauve-5);
+    --color-mauve6: var(--mauve-6);
+    --color-mauve7: var(--mauve-7);
+    --color-mauve8: var(--mauve-8);
+    --color-mauve9: var(--mauve-9);
+    --color-mauve10: var(--mauve-10);
+    --color-mauve11: var(--mauve-11);
+    --color-mauve12: var(--mauve-12);
+
+    /* Violet */
+    --color-violet1: var(--violet-1);
+    --color-violet2: var(--violet-2);
+    --color-violet3: var(--violet-3);
+    --color-violet4: var(--violet-4);
+    --color-violet5: var(--violet-5);
+    --color-violet6: var(--violet-6);
+    --color-violet7: var(--violet-7);
+    --color-violet8: var(--violet-8);
+    --color-violet9: var(--violet-9);
+    --color-violet10: var(--violet-10);
+    --color-violet11: var(--violet-11);
+    --color-violet12: var(--violet-12);
+
+    /* Green */
+    --color-green1: var(--green-1);
+    --color-green2: var(--green-2);
+    --color-green3: var(--green-3);
+    --color-green4: var(--green-4);
+    --color-green5: var(--green-5);
+    --color-green6: var(--green-6);
+    --color-green7: var(--green-7);
+    --color-green8: var(--green-8);
+    --color-green9: var(--green-9);
+    --color-green10: var(--green-10);
+    --color-green11: var(--green-11);
+    --color-green12: var(--green-12);
+
+    /* Black Alpha */
+    --color-blackA1: var(--black-a1);
+    --color-blackA2: var(--black-a2);
+    --color-blackA3: var(--black-a3);
+    --color-blackA4: var(--black-a4);
+    --color-blackA5: var(--black-a5);
+    --color-blackA6: var(--black-a6);
+    --color-blackA7: var(--black-a7);
+    --color-blackA8: var(--black-a8);
+    --color-blackA9: var(--black-a9);
+    --color-blackA10: var(--black-a10);
+    --color-blackA11: var(--black-a11);
+    --color-blackA12: var(--black-a12);
+
+    /* Gray */
+    --color-gray1: var(--gray-1);
+    --color-gray2: var(--gray-2);
+    --color-gray3: var(--gray-3);
+    --color-gray4: var(--gray-4);
+    --color-gray5: var(--gray-5);
+    --color-gray6: var(--gray-6);
+    --color-gray7: var(--gray-7);
+    --color-gray8: var(--gray-8);
+    --color-gray9: var(--gray-9);
+    --color-gray10: var(--gray-10);
+    --color-gray11: var(--gray-11);
+    --color-gray12: var(--gray-12);
+
+    /* Animations */
+    --animate-overlayShow: overlayShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    --animate-contentShow: contentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+
+    @keyframes overlayShow {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes contentShow {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -48%) scale(0.96);
+        }
+
+        to {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+    }
+}

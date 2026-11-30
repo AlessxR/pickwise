@@ -2,11 +2,15 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Checkbox from "@/components/ui/Checkbox";
+import DialogModal from "@/components/ui/DialogModal";
+import Dropdown from "@/components/ui/Dropdown";
 import IconButton from "@/components/ui/IconButton";
 import Input from "@/components/ui/Input";
+import PopoverMenu from "@/components/ui/PopoverMenu";
 import Select from "@/components/ui/Select";
 import Slider from "@/components/ui/Slider";
 import Textarea from "@/components/ui/Textarea";
+import TooltipMenu from "@/components/ui/TooltipMenu";
 
 const addIcon = (
     <svg
@@ -161,6 +165,13 @@ export default function Home() {
                     Hello from test 2
                     <Badge text="success" variant="success" />
                 </Card>
+            </section>
+
+            <section className="grid w-full max-w-2xl min-w-0 gap-6 sm:grid-cols-2">
+                <DialogModal />
+                <Dropdown />
+                <PopoverMenu />
+                <TooltipMenu />
             </section>
         </main>
     );
