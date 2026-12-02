@@ -12,12 +12,12 @@ interface SidebarProps {
 const Sidebar = ({ variant, onNavigate }: SidebarProps) => {
     return (
         <aside
-            className={`min-h-0 flex-col gap-8 overflow-y-auto bg-white p-4 ${variant === "desktop" ? "sticky top-0 hidden h-dvh w-64 shrink-0 border-r border-border lg:flex" : "flex h-full w-full"}`}
+            className={`min-h-0 flex-col gap-8 overflow-y-auto bg-surface p-4 ${variant === "desktop" ? "sticky top-0 hidden h-dvh w-64 shrink-0 border-r border-border lg:flex" : "flex h-full w-full"}`}
         >
             <Link
                 href="/overview"
                 onClick={onNavigate}
-                className="flex items-center gap-3 rounded-ten text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="flex items-center gap-3 rounded-ten text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
                 <Image src="/logo.svg" alt="" width={36} height={36} />
                 <span className="text-xl font-semibold">pickwise.</span>

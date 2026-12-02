@@ -6,7 +6,7 @@ const TooltipMenu = () => (
         <Tooltip.Root>
             <Tooltip.Trigger asChild>
                 <button
-                    className="inline-flex size-11 items-center justify-center rounded-ten bg-primary text-white transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="inline-flex size-11 items-center justify-center rounded-ten bg-primary text-white transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     aria-label="Create comparison"
                 >
                     <PlusIcon aria-hidden="true" />
@@ -14,7 +14,7 @@ const TooltipMenu = () => (
             </Tooltip.Trigger>
             <Tooltip.Portal>
                 <Tooltip.Content
-                    className="z-50 rounded-ten bg-ink px-3 py-2 text-caption font-medium text-white shadow-lg"
+                    className="z-50 rounded-ten bg-ink px-3 py-2 text-caption font-medium text-surface shadow-lg"
                     sideOffset={8}
                     collisionPadding={16}
                 >

@@ -20,7 +20,7 @@ const Header = () => {
     const showParent = pathname !== "/" && pathname !== "/overview";
 
     return (
-        <header className="flex h-16 min-w-0 shrink-0 items-center gap-3 border-b border-border bg-white px-4 lg:px-6">
+        <header className="flex h-16 min-w-0 shrink-0 items-center gap-3 border-b border-border bg-surface px-4 lg:px-6">
             <MobileNavigation />
             <nav aria-label="Breadcrumbs" className="min-w-0">
                 <ol className="flex min-w-0 items-center gap-grid text-body">
@@ -29,7 +29,7 @@ const Header = () => {
                             <li className="hidden shrink-0 sm:list-item">
                                 <Link
                                     href="/overview"
-                                    className="rounded text-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                    className="rounded text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                                 >
                                     Overview
                                 </Link>

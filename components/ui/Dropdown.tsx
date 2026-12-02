@@ -2,13 +2,13 @@ import { HamburgerMenuIcon } from "@radix-ui/react-icons";
 import { DropdownMenu } from "radix-ui";
 
 const itemClassName =
-    "flex min-h-10 cursor-pointer select-none items-center rounded-ten px-3 text-body text-ink outline-none data-[highlighted]:bg-soft data-[highlighted]:text-primary";
+    "flex min-h-10 cursor-pointer select-none items-center rounded-ten px-3 text-body text-ink outline-none data-[highlighted]:bg-soft data-[highlighted]:text-accent";
 
 const Dropdown = () => (
     <DropdownMenu.Root>
         <DropdownMenu.Trigger asChild>
             <button
-                className="inline-flex h-11 items-center justify-center gap-grid rounded-ten border border-border bg-white px-4 text-body font-medium text-ink transition-colors hover:bg-main focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="inline-flex h-11 items-center justify-center gap-grid rounded-ten border border-border bg-surface px-4 text-body font-medium text-ink transition-colors hover:bg-main focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 aria-label="Open comparison menu"
             >
                 <HamburgerMenuIcon aria-hidden="true" />
@@ -17,7 +17,7 @@ const Dropdown = () => (
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
             <DropdownMenu.Content
-                className="z-50 min-w-48 rounded-twelve border border-border bg-white p-1 shadow-xl"
+                className="z-50 min-w-48 rounded-twelve border border-border bg-surface p-1 shadow-xl"
                 sideOffset={8}
                 collisionPadding={16}
             >

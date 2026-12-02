@@ -23,15 +23,15 @@ const MobileNavigation = () => {
             <Dialog.Trigger asChild>
                 <button
                     type="button"
-                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-ten text-ink hover:bg-main focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-ten text-ink hover:bg-main focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
                     aria-label="Open navigation"
                 >
                     <HamburgerMenuIcon aria-hidden="true" className="size-5" />
                 </button>
             </Dialog.Trigger>
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/45 lg:hidden" />
-                <Dialog.Content className="fixed inset-y-0 left-0 z-50 flex w-[min(18rem,calc(100vw-3rem))] flex-col bg-white shadow-xl focus:outline-none lg:hidden">
+                <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50 lg:hidden" />
+                <Dialog.Content className="fixed inset-y-0 left-0 z-50 flex w-[min(18rem,calc(100vw-3rem))] flex-col bg-surface shadow-xl focus:outline-none lg:hidden">
                     <Dialog.Title className="sr-only">
                         Workspace navigation
                     </Dialog.Title>
@@ -42,7 +42,7 @@ const MobileNavigation = () => {
                         <Dialog.Close asChild>
                             <button
                                 type="button"
-                                className="inline-flex size-11 items-center justify-center rounded-ten text-ink hover:bg-main focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                className="inline-flex size-11 items-center justify-center rounded-ten text-ink hover:bg-main focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                                 aria-label="Close navigation"
                             >
                                 <Cross2Icon

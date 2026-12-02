@@ -1,19 +1,13 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --font-main: "Inter", sans-serif;
 
-    --color-main: #f6f7fb;
     --color-white: #ffffff;
-    --color-ink: #182033;
-    --color-muted: #677186;
-    --color-border: #e1e5ed;
     --color-primary: #5046d9;
-    --color-soft: #eeecff;
-    --color-green-bg: #e4f5ed;
-    --color-success: #13795c;
-    --color-error: #b73a51;
-    --color-warning: #92400e;
+    --color-danger: #a72b48;
 
     --text-display: 32px;
     --text-heading: 24px;
@@ -129,4 +123,46 @@
             transform: translate(-50%, -50%) scale(1);
         }
     }
+}
+
+@theme inline {
+    --color-main: var(--app-main);
+    --color-surface: var(--app-surface);
+    --color-ink: var(--app-ink);
+    --color-muted: var(--app-muted);
+    --color-border: var(--app-border);
+    --color-soft: var(--app-soft);
+    --color-accent: var(--app-accent);
+    --color-green-bg: var(--app-green-bg);
+    --color-success: var(--app-success);
+    --color-error: var(--app-error);
+    --color-warning: var(--app-warning);
+}
+
+:root {
+    --app-main: #f6f7fb;
+    --app-surface: #ffffff;
+    --app-ink: #182033;
+    --app-muted: #677186;
+    --app-border: #e1e5ed;
+    --app-soft: #eeecff;
+    --app-accent: #5046d9;
+    --app-green-bg: #e4f5ed;
+    --app-success: #13795c;
+    --app-error: #b73a51;
+    --app-warning: #92400e;
+}
+
+.dark {
+    --app-main: #101522;
+    --app-surface: #1b2333;
+    --app-ink: #f1f4fb;
+    --app-muted: #b7c1d4;
+    --app-border: #344056;
+    --app-soft: #2a2750;
+    --app-accent: #b4acff;
+    --app-green-bg: #153a31;
+    --app-success: #77d8b2;
+    --app-error: #ff9aaa;
+    --app-warning: #ffd08a;
 }
