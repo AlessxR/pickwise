@@ -7,9 +7,10 @@ import { usePathname } from "next/navigation";
 interface SidebarNavProps {
     title: string;
     href: string;
+    onNavigate?: () => void;
 }
 
-const SidebarNav = ({ title, href }: SidebarNavProps) => {
+const SidebarNav = ({ title, href, onNavigate }: SidebarNavProps) => {
     const pathname = usePathname();
     const isActive = pathname === href;
 
@@ -17,6 +18,7 @@ const SidebarNav = ({ title, href }: SidebarNavProps) => {
         <li>
             <Link
                 href={href}
+                onClick={onNavigate}
                 aria-current={isActive ? "page" : undefined}
                 className={`group flex min-h-10 items-center gap-3 rounded-ten px-4 text-body transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${isActive ? "bg-soft font-semibold text-primary" : "text-muted hover:bg-main hover:text-ink"}`}
             >
