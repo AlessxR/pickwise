@@ -9,9 +9,9 @@ type Props = {
 
 const variantClasses = {
     primary: "bg-primary text-white enabled:hover:brightness-95",
-    secondary: "bg-white text-ink border border-border enabled:hover:bg-main",
+    secondary: "bg-surface text-ink border border-border enabled:hover:bg-main",
     ghost: "bg-transparent text-ink enabled:hover:bg-soft",
-    destructive: "bg-error text-white enabled:hover:brightness-95",
+    destructive: "bg-danger text-white enabled:hover:brightness-95",
 };
 
 const sizeClasses = {
@@ -42,7 +42,7 @@ const Button = ({
             type={type}
             aria-busy={isLoading}
             disabled={disabled || isLoading}
-            className={`inline-flex items-center justify-center gap-grid [&_svg]:shrink-0 rounded-ten transition-[background-color,filter,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${isIconOnly ? iconSizeClasses[size] : sizeClasses[size]} ${variantClasses[variant]} ${className ?? ""}`}
+            className={`inline-flex items-center justify-center gap-grid [&_svg]:shrink-0 rounded-ten transition-[background-color,filter,opacity] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${isIconOnly ? iconSizeClasses[size] : sizeClasses[size]} ${variantClasses[variant]} ${className ?? ""}`}
             {...buttonProps}
         >
             {isLoading && (

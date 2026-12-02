@@ -46,7 +46,7 @@ const Select = ({
                 id={fieldId}
                 aria-invalid={error ? true : selectProps["aria-invalid"]}
                 aria-describedby={describedBy}
-                className={`w-full min-w-0 rounded-ten border bg-white px-3 py-2 text-body text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-main disabled:text-muted ${error ? "border-error" : "border-border"} ${className ?? ""}`}
+                className={`w-full min-w-0 rounded-ten border bg-surface px-3 py-2 text-body text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:bg-main disabled:text-muted ${error ? "border-error" : "border-border"} ${className ?? ""}`}
             >
                 {options
                     ? options.map((option) => (

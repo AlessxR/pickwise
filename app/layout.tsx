@@ -9,6 +9,7 @@ import "@radix-ui/colors/gray.css";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Sidebar from "@/components/layout/Sidebar";
+import { ThemeProvider } from "next-themes";
 
 const inter = Inter({
     subsets: ["latin", "cyrillic"],
@@ -28,15 +29,23 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html
+            suppressHydrationWarning
             lang="en"
             className={`${inter.variable} ${montserrat.variable} font-sans h-full antialiased`}
         >
             <body className="flex min-h-dvh bg-main text-ink">
-                <Sidebar variant="desktop" />
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <Header />
-                    <main className="min-w-0 flex-1">{children}</main>
-                </div>
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                    disableTransitionOnChange
+                >
+                    <Sidebar variant="desktop" />
+                    <div className="flex min-w-0 flex-1 flex-col">
+                        <Header />
+                        <main className="min-w-0 flex-1">{children}</main>
+                    </div>
+                </ThemeProvider>
             </body>
         </html>
     );
