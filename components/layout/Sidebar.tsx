@@ -1,12 +1,22 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import SidebarNav from "../ui/SidebarNav";
 
-const Sidebar = () => {
+interface SidebarProps {
+    variant: "desktop" | "mobile";
+    onNavigate?: () => void;
+}
+
+const Sidebar = ({ variant, onNavigate }: SidebarProps) => {
     return (
-        <aside className="sticky top-0 flex h-dvh w-64 shrink-0 flex-col gap-8 overflow-y-auto border-r border-border bg-white p-4">
+        <aside
+            className={`min-h-0 flex-col gap-8 overflow-y-auto bg-white p-4 ${variant === "desktop" ? "sticky top-0 hidden h-dvh w-64 shrink-0 border-r border-border lg:flex" : "flex h-full w-full"}`}
+        >
             <Link
                 href="/overview"
+                onClick={onNavigate}
                 className="flex items-center gap-3 rounded-ten text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
                 <Image src="/logo.svg" alt="" width={36} height={36} />
@@ -18,14 +28,31 @@ const Sidebar = () => {
                     WORKSPACE
                 </h2>
                 <ul className="flex flex-col gap-2">
-                    <SidebarNav href="/overview" title="Overview" />
-                    <SidebarNav href="/comparisons" title="Comparisons" />
-                    <SidebarNav href="/templates" title="Templates" />
+                    <SidebarNav
+                        href="/overview"
+                        title="Overview"
+                        onNavigate={onNavigate}
+                    />
+                    <SidebarNav
+                        href="/comparisons"
+                        title="Comparisons"
+                        onNavigate={onNavigate}
+                    />
+                    <SidebarNav
+                        href="/templates"
+                        title="Templates"
+                        onNavigate={onNavigate}
+                    />
                     <SidebarNav
                         href="/decision-history"
                         title="Decision history"
+                        onNavigate={onNavigate}
                     />
-                    <SidebarNav href="/settings" title="Settings" />
+                    <SidebarNav
+                        href="/settings"
+                        title="Settings"
+                        onNavigate={onNavigate}
+                    />
                 </ul>
             </nav>
 

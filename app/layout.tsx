@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className={`${inter.variable} ${montserrat.variable} font-sans h-full antialiased`}
         >
             <body className="flex min-h-dvh bg-main text-ink">
-                <Sidebar />
+                <Sidebar variant="desktop" />
                 <div className="flex min-w-0 flex-1 flex-col">
                     <Header />
                     <main className="min-w-0 flex-1">{children}</main>
