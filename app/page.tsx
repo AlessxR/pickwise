@@ -43,7 +43,7 @@ const deleteIcon = (
 
 export default function Home() {
     return (
-        <main className="flex flex-col gap-6 p-6">
+        <div className="flex flex-col gap-6 p-6">
             <div
                 role="group"
                 aria-label="Buttons"
@@ -173,6 +173,6 @@ export default function Home() {
                 <PopoverMenu />
                 <TooltipMenu />
             </section>
-        </main>
+        </div>
     );
 }
