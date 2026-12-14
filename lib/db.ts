@@ -63,3 +63,37 @@ export async function deleteComparison(id: string) {
         },
     );
 }
+
+export async function getDashboardData() {
+    const db = getDb();
+    const comparisons = await db.comparisons
+        .orderBy("updatedAt")
+        .reverse()
+        .toArray();
+
+    const active = comparisons.filter(
+        (item) => item.status === "active",
+    ).length;
+
+    return {
+        total: comparisons.length,
+        active,
+        archived: comparisons.length - active,
+        templates: await db.templates.count(),
+        recent: await Promise.all(
+            comparisons.slice(0, 5).map(async (comparison) => {
+                const [options, criteria] = await Promise.all([
+                    db.alternatives
+                        .where("comparisonId")
+                        .equals(comparison.id)
+                        .count(),
+                    db.criteria
+                        .where("comparisonId")
+                        .equals(comparison.id)
+                        .count(),
+                ]);
+                return { ...comparison, options, criteria };
+            }),
+        ),
+    };
+}
