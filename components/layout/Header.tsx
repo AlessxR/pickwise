@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MobileNavigation from "./MobileNavigation";
 
+import DashboardSearch from "./DashboardSearch";
+
 const pageTitles: Record<string, string> = {
     "/": "UI components",
-    "/dashboard": "Dashboard",
+    "/dashboard": "Overview",
     "/overview": "Overview",
     "/comparisons": "Comparisons",
     "/templates": "Templates",
@@ -31,7 +33,9 @@ const Header = () => {
                                     href="/overview"
                                     className="rounded text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                                 >
-                                    Overview
+                                    {pathname === "/dashboard"
+                                        ? "Workspace"
+                                        : "Overview"}
                                 </Link>
                             </li>
                             <li
@@ -52,6 +56,7 @@ const Header = () => {
                     </li>
                 </ol>
             </nav>
+            {pathname === "/dashboard" && <DashboardSearch />}
         </header>
     );
 };
