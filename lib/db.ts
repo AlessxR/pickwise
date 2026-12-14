@@ -1,0 +1,65 @@
+import Dexie, { type Table } from "dexie";
+import type {
+    Alternative,
+    Comparison,
+    Criterion,
+    Evaluation,
+    Template,
+} from "../types/comparison";
+
+class PickwiseDatabase extends Dexie {
+    comparisons!: Table<Comparison, string>;
+    alternatives!: Table<Alternative, string>;
+    criteria!: Table<Criterion, string>;
+    evaluations!: Table<Evaluation, string>;
+    templates!: Table<Template, string>;
+
+    constructor() {
+        super("pickwise");
+        this.version(1).stores({
+            comparisons: "id, status, updatedAt",
+            alternatives: "id, comparisonId",
+            criteria: "id, comparisonId",
+            evaluations:
+                "id, comparisonId, alternativeId, criterionId, &[alternativeId+criterionId]",
+            templates: "id",
+        });
+    }
+}
+
+let database: PickwiseDatabase | undefined;
+
+export function getDb() {
+    if (typeof window === "undefined" || !window.indexedDB) {
+        throw new Error("Pickwise requires browser access to IndexedDB.");
+    }
+    return (database ??= new PickwiseDatabase());
+}
+
+export async function createComparison(title: string): Promise<Comparison> {
+    const db = getDb();
+    const now = new Date().toISOString();
+    const comparison: Comparison = {
+        id: crypto.randomUUID(),
+        title,
+        status: "active",
+        createdAt: now,
+        updatedAt: now,
+    };
+    await db.comparisons.add(comparison);
+    return comparison;
+}
+
+export async function deleteComparison(id: string) {
+    const db = getDb();
+    await db.transaction(
+        "rw",
+        [db.comparisons, db.alternatives, db.criteria, db.evaluations],
+        async () => {
+            await db.evaluations.where("comparisonId").equals(id).delete();
+            await db.criteria.where("comparisonId").equals(id).delete();
+            await db.alternatives.where("comparisonId").equals(id).delete();
+            await db.comparisons.delete(id);
+        },
+    );
+}
