@@ -1,6 +1,7 @@
 export interface Comparison {
     id: string;
     title: string;
+    category?: string;
     description?: string;
     status: "active" | "archived";
     createdAt: string;

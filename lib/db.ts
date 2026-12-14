@@ -64,6 +64,26 @@ export async function deleteComparison(id: string) {
     );
 }
 
+export async function getComparisonsList() {
+    const db = getDb();
+    return db.transaction("r", db.comparisons, db.alternatives, async () => {
+        const comparisons = await db.comparisons
+            .orderBy("updatedAt")
+            .reverse()
+            .toArray();
+        return Promise.all(
+            comparisons.map(async (comparison) => ({
+                ...comparison,
+                category: comparison.category?.trim() || "Без категории",
+                options: await db.alternatives
+                    .where("comparisonId")
+                    .equals(comparison.id)
+                    .count(),
+            })),
+        );
+    });
+}
+
 export async function getDashboardData() {
     const db = getDb();
     const comparisons = await db.comparisons
